@@ -1,0 +1,88 @@
+---
+import { siteConfig } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const hasDirectContact = Boolean(siteConfig.contactEmail || siteConfig.instagramUrl);
+---
+
+<BaseLayout
+  title="Contact — Aaroh Jha"
+  description="Contact Aaroh Jha for selected graphic-design commissions and collaborations."
+>
+  <header class="page-header contact-header">
+    <p class="eyebrow">Contact</p>
+    <h1>For commissions, collaborations and editorial enquiries.</h1>
+    <p class="lede">Tell me about the work, the context and the timeframe.</p>
+  </header>
+
+  <section class="contact-panel" aria-label="Contact details">
+    <div>
+      <p class="label">Availability</p>
+      <p>{siteConfig.availability}</p>
+    </div>
+    <div>
+      <p class="label">Location</p>
+      <p>{siteConfig.location} · Remote projects welcome</p>
+    </div>
+    <div>
+      <p class="label">Get in touch</p>
+      {hasDirectContact ? (
+        <div class="contact-links">
+          {siteConfig.contactEmail && (
+            <a class="text-link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+          )}
+          {siteConfig.instagramUrl && (
+            <a class="text-link" href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer">
+              {siteConfig.instagramHandle} ↗
+            </a>
+          )}
+        </div>
+      ) : (
+        <p class="unpublished">Direct contact details are not published in this preview.</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-header .eyebrow {
+    margin: 0 0 1.2rem;
+  }
+
+  .contact-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-panel p {
+    margin: 0;
+  }
+
+  .label {
+    margin-bottom: 0.8rem !important;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .unpublished {
+    max-width: 24ch;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .contact-panel {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

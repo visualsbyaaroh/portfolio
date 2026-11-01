@@ -1,0 +1,37 @@
+---
+import type { Recognition } from '../data/projects';
+
+interface Props {
+  recognition?: Recognition;
+}
+
+const { recognition } = Astro.props;
+---
+
+{recognition?.enabled && recognition.text && (
+  <aside class="recognition" aria-label="Recognition">
+    <p class="eyebrow">Recognition</p>
+    <p>{recognition.text}</p>
+  </aside>
+)}
+
+<style>
+  .recognition {
+    max-width: 44rem;
+    margin-block: 4rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--rule);
+  }
+
+  .recognition p {
+    margin: 0;
+  }
+
+  .recognition .eyebrow {
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import { siteConfig, withBase } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-availability">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>{siteConfig.availability}</span>
+  </div>
+
+  <div class="footer-links" aria-label="Footer navigation">
+    {siteConfig.contactEmail && <a href={`mailto:${siteConfig.contactEmail}`}>Email</a>}
+    {siteConfig.instagramUrl && (
+      <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    )}
+    <a href={siteConfig.archiveUrl} target="_blank" rel="noopener noreferrer">Archive ↗</a>
+    <a href={withBase('contact/')}>Contact</a>
+  </div>
+
+  <p class="copyright">© {year} Aaroh Jha</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    margin-top: clamp(5rem, 10vw, 10rem);
+    padding-block: 1.35rem 2.2rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .footer-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink);
+  }
+
+  .status-dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.2rem;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: var(--ink);
+  }
+
+  .copyright {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .site-footer {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

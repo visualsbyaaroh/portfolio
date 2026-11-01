@@ -1,0 +1,94 @@
+---
+import type { Project } from '../data/projects';
+import { withBase } from '../data/site';
+import ProjectImage from './ProjectImage.astro';
+
+interface Props {
+  project: Project;
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+---
+
+<article class="project-card">
+  <a class="card-link" href={withBase(`work/${project.slug}/`)} aria-label={`View ${project.title}`}>
+    <div class="image-frame">
+      <ProjectImage
+        artwork={project.cover}
+        eager={priority}
+        sizes="(max-width: 767px) 100vw, (max-width: 1440px) 50vw, 680px"
+      />
+    </div>
+    <div class="card-meta">
+      <h2>{project.title}</h2>
+      <p>{project.category}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .project-card {
+    min-width: 0;
+  }
+
+  .card-link {
+    display: block;
+  }
+
+  .image-frame {
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .image-frame :global(img) {
+    transition: opacity 180ms ease;
+  }
+
+  .card-link:hover .image-frame :global(img),
+  .card-link:focus-visible .image-frame :global(img) {
+    opacity: 0.9;
+  }
+
+  .card-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding-top: 0.85rem;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: var(--step-0);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: var(--step--1);
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-frame :global(img) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .card-meta {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    p {
+      text-align: left;
+    }
+  }
+</style>

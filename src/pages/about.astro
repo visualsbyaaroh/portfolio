@@ -1,0 +1,72 @@
+---
+import { siteConfig } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Aaroh Jha"
+  description="About Aaroh Jha, an independent graphic designer based in Delhi, India."
+>
+  <header class="page-header">
+    <p class="eyebrow">About</p>
+    <h1>Aaroh Jha is an independent graphic designer based in Delhi.</h1>
+  </header>
+
+  <div class="about-grid">
+    <section aria-labelledby="practice-title">
+      <h2 id="practice-title">Practice</h2>
+      <p>
+        My practice focuses on image-making, experimental typography, posters and visual narratives,
+        with particular interests in cinema, music, fashion and editorial culture. I'm open to selected
+        commissions and collaborations, including remote projects.
+      </p>
+    </section>
+
+    <section aria-labelledby="areas-title">
+      <h2 id="areas-title">Areas of practice</h2>
+      <p>{siteConfig.areas}</p>
+    </section>
+
+    <section aria-labelledby="base-title">
+      <h2 id="base-title">Based in</h2>
+      <p>{siteConfig.location}<br />Available for remote projects</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header .eyebrow {
+    margin: 0 0 1.2rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(12rem, 0.7fr) minmax(10rem, 0.55fr);
+    gap: clamp(2.5rem, 7vw, 8rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  section {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

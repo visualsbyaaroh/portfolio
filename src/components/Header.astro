@@ -1,0 +1,74 @@
+---
+import { withBase } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const base = import.meta.env.BASE_URL || '/';
+const relativePath = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+
+const isActive = (section: string) => {
+  if (section === 'work') return relativePath === '' || relativePath.startsWith('work/');
+  return relativePath.startsWith(`${section}/`) || relativePath === section;
+};
+---
+
+<header class="site-header">
+  <a class="wordmark" href={withBase()} aria-label="Aaroh Jha — work">AAROH JHA</a>
+  <nav aria-label="Primary navigation">
+    <a href={withBase()} aria-current={isActive('work') ? 'page' : undefined}>Work</a>
+    <a href={withBase('about/')} aria-current={isActive('about') ? 'page' : undefined}>About</a>
+    <a href={withBase('contact/')} aria-current={isActive('contact') ? 'page' : undefined}>Contact</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 1.35rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wordmark {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    font-size: 0.82rem;
+  }
+
+  nav a {
+    color: var(--muted);
+  }
+
+  nav a:hover,
+  nav a:focus-visible,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 480px) {
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

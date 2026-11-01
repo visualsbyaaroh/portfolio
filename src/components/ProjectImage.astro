@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import type { Artwork } from '../data/projects';
+
+interface Props {
+  artwork: Artwork;
+  eager?: boolean;
+  sizes?: string;
+  className?: string;
+}
+
+const {
+  artwork,
+  eager = false,
+  sizes = '(max-width: 767px) 100vw, 92vw',
+  className = '',
+} = Astro.props;
+
+const candidateWidths = [480, 768, 1080, 1440, 1920, 2400];
+const widths = candidateWidths.filter((width) => width <= artwork.src.width);
+if (!widths.includes(artwork.src.width)) widths.push(artwork.src.width);
+---
+
+<figure class:list={['artwork', className]}>
+  <Image
+    src={artwork.src}
+    alt={artwork.alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    quality={88}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+  {artwork.caption && <figcaption>{artwork.caption}</figcaption>}
+</figure>
+
+<style>
+  .artwork {
+    margin: 0;
+  }
+
+  .artwork :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+</style>
