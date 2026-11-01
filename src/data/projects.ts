@@ -168,21 +168,21 @@ export const projects: Project[] = [
   {
     slug: 'youre-going-to-die-anyway',
     title: "You're Going to Die Anyway",
-    category: 'Cover art / Print presentation study',
-    type: 'Cover design study',
+    category: 'Packaging / Print presentation study',
+    type: 'Cigarette box design study',
     status: 'Concept',
     description:
-      'An experimental cover design combining archival-looking photography, Japanese text and distressed print textures, shown both as a flat composition and a book mockup.',
+      'An experimental cigarette box design combining archival-looking photography, Japanese text and distressed print textures, shown both as a flat composition and a cigarette box mockup.',
     published: true,
     order: 6,
     cover: {
       src: dieAnywayMockup,
-      alt: 'Book mockup showing a red, black and cream experimental cover design on a pale surface.',
+      alt: 'Cigarette box mockup showing a red, black and cream experimental packaging design on a pale surface.',
     },
     images: [
       {
         src: dieAnywayMockup,
-        alt: 'Book mockup showing a red, black and cream experimental cover design on a pale surface.',
+        alt: 'Cigarette box mockup showing a red, black and cream experimental packaging design on a pale surface.',
         caption: 'Conceptual mockup; not presented as verified physical production.',
       },
       {
