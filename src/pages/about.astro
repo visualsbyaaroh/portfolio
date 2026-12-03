@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../data/site';
+import { siteConfig, withBase } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -10,6 +10,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <header class="page-header">
     <p class="eyebrow">About</p>
     <h1>Aaroh Jha is an independent graphic designer based in Delhi.</h1>
+    <div class="credentials" aria-label="Professional credentials">
+      <a class="credential-link" href={withBase('about/')} aria-label="Adobe Certified Professional in Visual Design; About Aaroh Jha">
+        <span>Adobe Certified Professional in Visual Design</span>
+        <img src={withBase('images/adobe-certified-professional.png')} alt="Adobe Certified Professional badge" />
+      </a>
+      <a class="credential-link credly-link" href="https://www.credly.com/users/aaroh-jha/badges/credly" target="_blank" rel="noopener noreferrer" aria-label="Credly verified professional profile">
+        <span>Credly verified professional</span>
+        <img src={withBase('images/blob.png')} alt="Credly" />
+      </a>
+    </div>
   </header>
 
   <div class="about-grid">
@@ -38,6 +48,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .page-header .eyebrow {
     margin: 0 0 1.2rem;
   }
+
+  .credentials { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1rem; }
+  .credential-link { display: inline-flex; align-items: center; gap: .6rem; width: fit-content; color: var(--muted); font-size: var(--step--1); }
+  .credential-link img { width: 2.4rem; height: 2.4rem; object-fit: contain; }
+  .credential-link:hover span, .credential-link:focus-visible span { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 
   .about-grid {
     display: grid;

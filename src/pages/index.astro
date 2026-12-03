@@ -3,11 +3,18 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { liveProjects } from '../data/projects';
 import { siteConfig } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/site';
 ---
 
 <BaseLayout ogImage={liveProjects[0].cover.src}>
   <section class="home-intro" aria-labelledby="intro-title">
-    <h1 id="intro-title">Independent graphic designer working across image-making, typography and visual storytelling.</h1>
+    <div class="intro-copy">
+      <h1 id="intro-title">Independent graphic designer and visual artist working across image-making, typography and visual storytelling.</h1>
+      <a class="credential-link" href={withBase('about/')} aria-label="About Aaroh Jha and professional credentials">
+        <span>Adobe Certified Professional in Visual Design</span>
+        <img src={withBase('images/adobe-certified-professional.png')} alt="Adobe Certified Professional badge" />
+      </a>
+    </div>
     <p>{siteConfig.location} · {siteConfig.availability}</p>
   </section>
 
@@ -39,6 +46,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     letter-spacing: -0.022em;
     line-height: 1.35;
   }
+
+  .intro-copy { display: grid; gap: 1.2rem; }
+  .credential-link { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; font-size: var(--step--1); color: var(--muted); }
+  .credential-link img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
+  .credential-link:hover span, .credential-link:focus-visible span { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 
   .home-intro p {
     color: var(--muted);

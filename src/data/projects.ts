@@ -14,6 +14,7 @@ import shuQi from '../assets/artworks/reserve/glamorous-shu-qi/editorial-study.w
 import mifune from '../assets/artworks/reserve/mifune-vogue/cover.webp';
 import moodA from '../assets/artworks/reserve/in-the-mood-for-love/design-a.webp';
 import moodB from '../assets/artworks/reserve/in-the-mood-for-love/design-b.webp';
+import chateauDor from '../assets/artworks/selected/chateau-dor/poster.webp';
 
 export interface Artwork {
   src: ImageMetadata;
@@ -102,10 +103,10 @@ export const projects: Project[] = [
     slug: 'you-can-see-everything',
     title: 'You Can See Everything',
     category: 'Key art / Image manipulation',
-    type: 'Alternate key art',
+    type: 'Alternate Film Poster',
     status: 'Concept',
     description:
-      'An alternate key-art concept built around photographic manipulation, an altered face and a tightly integrated typographic treatment.',
+      'An alternate film poster concept built around photographic manipulation, an altered face and a tightly integrated typographic treatment. For Nathan Fielder and Lance Oppenheim\'s documentary "You Can See Everything (2026)"',
     published: true,
     order: 3,
     cover: {
@@ -188,6 +189,26 @@ export const projects: Project[] = [
       {
         src: dieAnywayFlat,
         alt: 'Flat cover composition using archival-looking photography, Japanese text and distressed red print textures.',
+      },
+    ],
+  },
+  {
+    slug: 'chateau-dor',
+    title: "Chateau D'Or",
+    category: 'Film poster / Image manipulation',
+    type: 'Alternate film poster',
+    status: 'Self-initiated',
+    description: 'A vintage French postage stamp frames a close-up portrait, with ornate lettering and postal marks giving the design a worn, collected feel.',
+    published: true,
+    order: 7,
+    cover: {
+      src: chateauDor,
+      alt: "Poster portrait framed by a vintage green French postage stamp, with ornate Chateau D'Or lettering.",
+    },
+    images: [
+      {
+        src: chateauDor,
+        alt: "Portrait and ornate lettering inside a distressed vintage French postage stamp design.",
       },
     ],
   },
